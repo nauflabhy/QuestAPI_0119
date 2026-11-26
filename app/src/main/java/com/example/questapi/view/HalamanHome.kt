@@ -34,9 +34,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.questapi.R
-import com.example.questapi.uicontroller.DestinasiHome
-import com.example.questapi.uicontroller.DestinasiNavigasi
-import com.example.questapi.uicontroller.SiswaTopAppBar
+import com.example.questapi.uicontroller.route.DestinasiHome
+import com.example.questapi.uicontroller.route.DestinasiNavigasi
+import com.example.questapi.view.SiswaTopAppBar
 import com.example.questapi.viewmodel.HomeViewModel
 import com.example.questapi.viewmodel.PenyediaViewModel
 
