@@ -14,7 +14,7 @@ android {
     defaultConfig {
         applicationId = "com.example.questapi"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -47,8 +47,10 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    implementation(libs.lifecycle.viewmodel.compose)
-    implementation(libs.lifecyle.runtime.compose)
+    implementation(libs.lifecycleViewmodelCompose)
+    implementation(libs.lifecycleRuntimeCompose)
+    implementation("androidx.compose.material:material-icons-core")
+    implementation("androidx.compose.material:material-icons-extended")
     implementation(libs.navigation.compose)
     implementation(libs.retrofit.serialization)
     implementation(libs.okhttp)
