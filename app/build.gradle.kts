@@ -53,7 +53,7 @@ dependencies {
     implementation(libs.retrofit.serialization)
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
-    implementation(libs.kotlinx.serialization.json) // <-- BENAR (sesuai libs.versions.toml)
+    implementation(libs.kotlinx.serialization.json)
 
 
     testImplementation(libs.junit)
