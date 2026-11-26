@@ -1,8 +1,18 @@
 package com.example.questapi.uicontroller
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.questapi.uicontroller.route.DestinasiEntry
+import com.example.questapi.uicontroller.route.DestinasiHome
+
 @Composable
 fun DataSiswaApp(navController: NavHostController =
-                     rememberNavController(), modifier: Modifier){
+                     rememberNavController(), modifier: Modifier
+){
     HostNavigasi(navController = navController)
 }
 
