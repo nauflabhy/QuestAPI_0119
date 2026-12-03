@@ -3,15 +3,17 @@
 package com.example.questapi.uicontroller.route
 
 import android.annotation.SuppressLint
-import android.net.http.HttpException
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.questapi.modeldata.DataSiswa
 import com.example.questapi.repositori.RepositoryDataSiswa
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
 import retrofit2.Response
 import java.io.IOException
 
@@ -47,9 +49,9 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
     suspend fun hapusSatuSiswa() {
         val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
         if (resp.isSuccessful) {
-            println("Sukses Hapus Data : $(resp.message()}")
-        } else{
-            println("Gagal Hapus Data : $(resp.message())")
+            println("Sukses Hapus Data : ${resp.message()}")
+        } else {
+            println("Gagal Hapus Data : ${resp.message()}")
         }
     }
 }
