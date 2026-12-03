@@ -2,12 +2,18 @@
 
 package com.example.questapi.uicontroller.route
 
+import android.annotation.SuppressLint
+import android.net.http.HttpException
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.questapi.modeldata.DataSiswa
 import com.example.questapi.repositori.RepositoryDataSiswa
+import kotlinx.coroutines.launch
+import retrofit2.Response
+import java.io.IOException
 
 sealed interface StatusUIDetail {
     data class Success(val satusiswa: DataSiswa) : StatusUIDetail
@@ -41,10 +47,9 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
     suspend fun hapusSatuSiswa() {
         val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
         if (resp.isSuccessful) {
-            printIn("Sukses Hapus Data : $(resp.message()}")
+            println("Sukses Hapus Data : $(resp.message()}")
         } else{
-            printIn("Gagal Hapus Data : $(resp.message())")
+            println("Gagal Hapus Data : $(resp.message())")
         }
     }
 }
-
