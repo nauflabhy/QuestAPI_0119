@@ -17,15 +17,13 @@ import com.example.questapi.view.EditSiswaScreen
 import com.example.questapi.view.EntrySiswaScreen
 import com.example.questapi.view.HomeScreen
 
+
 @Composable
 fun DataSiswaApp(
     navController: NavHostController = rememberNavController(),
-    modifier: Modifier = Modifier
+    modifier: Modifier
 ) {
-    HostNavigasi(
-        navController = navController,
-        modifier = modifier
-    )
+    HostNavigasi(navController = navController)
 }
 
 @Composable
@@ -36,19 +34,21 @@ fun HostNavigasi(
     NavHost(
         navController = navController,
         startDestination = DestinasiHome.route,
-        modifier = modifier
+        modifier = Modifier
     ) {
         composable(DestinasiHome.route) {
             HomeScreen(
                 navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
-                onDetailClick = { navController.navigate("${DestinasiDetail.route}/$it") }
+                navigateToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/${it}")
+                }
             )
         }
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(navigateBack = { navController.navigate(DestinasiHome.route) })
         }
         composable(
-            route = DestinasiDetail.routeWithArgs,
+            DestinasiDetail.routeWithArgs,
             arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
                 type = NavType.IntType
             })
@@ -59,7 +59,7 @@ fun HostNavigasi(
             )
         }
         composable(
-            route = DestinasiEdit.routeWithArgs,
+            DestinasiEdit.routeWithArgs,
             arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
                 type = NavType.IntType
             })
