@@ -37,3 +37,14 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
         }
     }
 
+    @SuppressLint("SuspiciousIndentation")
+    suspend fun hapusSatuSiswa() {
+        val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+        if (resp.isSuccessful) {
+            printIn("Sukses Hapus Data : $(resp.message()}")
+        } else{
+            printIn("Gagal Hapus Data : $(resp.message())")
+        }
+    }
+}
+
