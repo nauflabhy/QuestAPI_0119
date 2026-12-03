@@ -19,7 +19,7 @@ import retrofit2.Response
 import java.io.IOException
 
 sealed interface StatusUIDetail {
-    data class Success(val satusiswa: DataSiswa) : StatusUIDetail
+    data class Success(val satuSiswa: DataSiswa) : StatusUIDetail
     object Error : StatusUIDetail
     object Loading : StatusUIDetail
 }
@@ -41,7 +41,7 @@ class DetailViewModel(
         viewModelScope.launch {
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = try {
-                StatusUIDetail.Success(satusiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
+                StatusUIDetail.Success(satuSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
             } catch (e: IOException) {
                 StatusUIDetail.Error
             } catch (e: HttpException) {
